@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wisata Pura Batu Bolong</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Tailwind & AOS -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    .hero { background-attachment: fixed; transition: filter 0.5s; }
+    .fade-overlay { background: rgba(0,0,0,0.5); }
+    #loader {
+      position: fixed; inset: 0;
+      background: white; display: flex;
+      justify-content: center; align-items: center;
+      z-index: 1000;
+    }
+    .dark { background-color: #1e1e2f; color: #f1f1f1; }
+    .dark .bg-white { background-color: #2c2c40; }
+    .dark .text-indigo-700 { color: #93c5fd; }
+    .dark .pink-900 { background-color: #d63384;}
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 transition-all duration-500">
+
+  <!-- Loading Screen -->
+  <div id="loader">
+    <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-indigo-600"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="fixed w-full bg-indigo-700 bg-opacity-90 text-white z-50 backdrop-blur-md transition">
+    <div class="container mx-auto flex justify-between items-center p-4">
+      <h1 class="text-2xl font-bold">Pura Batu Bolong</h1>
+      <div class="flex items-center space-x-4">
+        <nav class="hidden md:block space-x-4">
+          <a href="index.html" class="hover:text-yellow-300">Beranda</a>
+          <a href="destinasi.html" class="hover:text-yellow-300">Destinasi</a>
+          <a href="galeri.html" class="hover:text-yellow-300">Galeri</a>
+          <a href="kontak.html" class="hover:text-yellow-300">Kontak</a>
+        </nav>
+        <button id="darkToggle" class="bg-yellow-300 text-gray-800 px-3 py-1 rounded hover:bg-yellow-400">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero bg-cover bg-center h-screen flex items-center justify-center text-center" 
+           style="background-image:url('assets/img/pura-batu-bolong.jpg')">
+    <div class="fade-overlay absolute inset-0"></div>
+    <div class="relative z-10 text-white" data-aos="fade-up">
+      <h2 class="text-5xl font-extrabold mb-4 drop-shadow-lg">Keindahan Pura Batu Bolong</h2>
+      <p class="text-lg mb-6">Wisata spiritual & alam yang menenangkan di tepi Pantai Senggigi, Lombok</p>
+      <a href="destinasi.html" class="bg-yellow-400 text-gray-900 px-6 py-3 font-semibold rounded hover:bg-yellow-300 transition transform hover:scale-105">
+        Jelajahi Sekarang
+      </a>
+    </div>
+  </section>
+
+  <!-- Section Fitur -->
+  <section class="container mx-auto py-16 px-4 md:px-0">
+    <h3 class="text-3xl font-bold text-center mb-10 text-indigo-700" data-aos="fade-down">Nikmati Pesonanya</h3>
+    <div class="grid md:grid-cols-3 gap-6 text-center">
+      <div class="p-6 bg-white shadow-xl rounded-lg hover:shadow-2xl transition" data-aos="fade-up">
+        <img src="img/senggigi ii.jpg" alt="senggigi ii">
+        <h4 class="text-xl font-semibold mb-2 text-indigo-700">Alam</h4>
+        <p>Pemandangan laut biru dan tebing batu yang memesona di tepi Pantai Senggigi.</p>
+      </div>
+      <div class="p-6 bg-white shadow-xl rounded-lg hover:shadow-2xl transition" data-aos="fade-up" data-aos-delay="100">
+        <img src="img/images pura batu bolong iii.jpeg" alt="images pura batu bolong iii">
+        <h4 class="text-xl font-semibold mb-2 text-indigo-700">Budaya</h4>
+        <p>Pura kuno di atas batu karang, pusat spiritual masyarakat Hindu Lombok.</p>
+      </div>
+      <div class="p-6 bg-white shadow-xl rounded-lg hover:shadow-2xl transition" data-aos="fade-up" data-aos-delay="200">
+        <img src="img/taliwang.jpg" alt="taliwang">
+        <h4 class="text-xl font-semibold mb-2 text-indigo-700">Kuliner</h4>
+        <p>Menikmati ayam taliwang di warung sekitar pantai.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-indigo-700 text-white text-center p-6 mt-10">
+    <p>&copy; 2025 Pura Batu Bolong | Dinas Pariwisata Lombok</p>
+  </footer>
+
+  <script>
+    // Loader
+    window.addEventListener("load", () => {
+      document.getElementById("loader").style.display = "none";
+      AOS.init({ duration: 800, once: true });
+    });
+
+    // Dark Mode Toggle
+    const body = document.body;
+    const darkToggle = document.getElementById("darkToggle");
+
+    // Auto set dark mode at night
+    const hour = new Date().getHours();
+    if (hour >= 18 || hour < 6) body.classList.add("dark");
+
+    darkToggle.onclick = () => {
+      body.classList.toggle("dark");
+      darkToggle.innerText = body.classList.contains("dark") ? "☀" : "🌙";
+    };
+  </script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="assets/js/script.js"></script>
+</body>
+</html>
